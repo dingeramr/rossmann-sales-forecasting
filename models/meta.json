@@ -1,0 +1,41 @@
+{
+  "best_model": "XGBoost",
+  "test_rmspe": 0.12251759489144408,
+  "test_median_ape": 0.06796790159843005,
+  "xgb_test_rmspe": 0.12251759489144408,
+  "xgb_params": {
+    "objective": "reg:squarederror",
+    "eta": 0.05,
+    "subsample": 0.9,
+    "colsample_bytree": 0.7,
+    "min_child_weight": 5,
+    "tree_method": "hist",
+    "max_depth": 10
+  },
+  "train_end": "2015-06-19",
+  "test_start": "2015-06-20",
+  "features": [
+    "Store",
+    "DayOfWeek",
+    "Day",
+    "Month",
+    "Year",
+    "WeekOfYear",
+    "DayOfYear",
+    "Promo",
+    "StateHoliday",
+    "SchoolHoliday",
+    "StoreType",
+    "Assortment",
+    "CompetitionDistance",
+    "CompetitionOpenMonths",
+    "Promo2",
+    "Promo2Weeks",
+    "IsPromo2Month",
+    "StoreAvgSales",
+    "StoreAvgCustomers",
+    "StoreSalesPerCustomer",
+    "StorePromoUplift",
+    "StoreDowFactor"
+  ]
+}

@@ -1,0 +1,6 @@
+,Test RMSPE,Training time (s)
+XGBoost - old model (data to Dec 2014),0.12700387343844713,57.797165393829346
+XGBoost - incremental update (+300 trees on new data),0.11912270398033298,8.441312551498413
+XGBoost - full retrain (data to Jun 2015),0.12251759489144408,58.404980421066284
+Linear Regression - old model,0.17033173609432972,
+Linear Regression - full retrain,0.16396015685513696,1.958359718322754

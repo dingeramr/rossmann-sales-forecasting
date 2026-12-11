@@ -1,0 +1,8 @@
+# extra packages needed to re-run the notebooks (not needed by the web app)
+-r requirements.txt
+scikit-learn>=1.5
+tensorflow>=2.16
+matplotlib>=3.8
+seaborn>=0.13
+joblib>=1.4
+jupyter

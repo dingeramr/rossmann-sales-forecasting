@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+models/random_forest.joblib
+models/mlp.keras
+models/lstm.keras
+*.log
+data/*.csv
