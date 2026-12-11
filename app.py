@@ -200,6 +200,7 @@ Suggested stock = forecast total + z × σ
 
     out = rows[["Store", "Date", "Open", "Promo", "SchoolHoliday", "StateHoliday", "Forecast"]].copy()
     out["Forecast"] = out.Forecast.round(0)
+    out["Date"] = out.Date.dt.date
     st.dataframe(out, width="stretch", hide_index=True, height=230)
     st.download_button("Download forecast (CSV)", out.to_csv(index=False), f"forecast_store_{store_id}.csv", "text/csv")
 
