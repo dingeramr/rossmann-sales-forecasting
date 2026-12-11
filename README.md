@@ -1,6 +1,8 @@
 # Retail Sales Forecasting for Smarter Inventory Planning
 
-ML course project (FEHU '26). We forecast the daily sales of 1,115 Rossmann stores up to 6 weeks ahead, compare
+ML course project (FEHU '26).
+
+**Live app:** https://rossmann-forecast-fehu.streamlit.app We forecast the daily sales of 1,115 Rossmann stores up to 6 weeks ahead, compare
 5 models, and deploy the best one in a Streamlit web app that also suggests how much stock to hold.
 
 ## Results (unseen test period: 20 Jun - 31 Jul 2015)
