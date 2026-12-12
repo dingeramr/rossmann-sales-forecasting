@@ -2,7 +2,9 @@
 
 ML course project (FEHU '26).
 
-**Live app:** https://rossmann-forecast-fehu.streamlit.app We forecast the daily sales of 1,115 Rossmann stores up to 6 weeks ahead, compare
+**Live app:** https://rossmann-forecast-fehu.streamlit.app
+
+We forecast the daily sales of 1,115 Rossmann stores up to 6 weeks ahead, compare
 5 models, and deploy the best one in a Streamlit web app that also suggests how much stock to hold.
 
 ## Results (unseen test period: 20 Jun - 31 Jul 2015)
@@ -20,7 +22,7 @@ Average of XGBoost + LSTM: RMSPE 0.1174. Full tables are in `results/`.
 ## Project structure
 
 ```
-app.py                          Streamlit web app (5 tabs)
+app.py                          Streamlit web app (4 tabs)
 src/features.py                 data loading + feature engineering (shared by notebooks and app)
 src/sequence.py                 builds the 28-day input windows for the LSTM
 notebooks/01_EDA.ipynb          data quality checks, 11 plots, insights

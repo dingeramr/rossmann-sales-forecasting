@@ -5,6 +5,7 @@ Run locally:   streamlit run app.py
 import io
 import json
 import time
+import datetime
 from pathlib import Path
 
 import numpy as np
@@ -95,15 +96,20 @@ with st.sidebar:
     )
     st.info("Use the tabs to forecast a store, score a CSV, compare the 5 models, or update the model with new data.")
 
-tab_f, tab_b, tab_c, tab_u, tab_e = st.tabs(
-    ["🔮 Forecast a store", "📄 Batch forecast (CSV)", "📊 Model comparison", "🔁 Update model with new data", "🔎 Data insights"]
+tab_f, tab_b, tab_c, tab_u = st.tabs(
+    ["🔮 Forecast a store", "📄 Batch forecast (CSV)", "📊 Model comparison", "🔁 Update model with new data"]
 )
 
 # ------------------------------------------------------------------ tab 1
 with tab_f:
     c1, c2, c3 = st.columns([1, 1, 1])
     store_id = c1.number_input("Store number (1 - 1115)", 1, 1115, 262)
-    start = c2.date_input("Forecast start date", pd.Timestamp("2015-08-01"))
+    start = c2.date_input(
+        "Forecast start date",
+        value=datetime.date(2015, 8, 1),
+        min_value=datetime.date(2013, 1, 1),
+        max_value=datetime.date(2026, 12, 31),
+    )
     n_days = c3.slider("Number of days", 7, 42, 28)
 
     info = store_c[store_c.Store == store_id].iloc[0]
@@ -349,18 +355,3 @@ error on the held-back days before and after the update. Two ways to update:
                 st.session_state["flash"] = "Original model restored."
                 st.rerun()
 
-# ------------------------------------------------------------------ tab 5
-with tab_e:
-    st.subheader("Main findings from the exploratory data analysis")
-    gallery = [
-        ("02_sales_over_time.png", "Sales per store are stable with a strong December peak every year."),
-        ("03_day_of_week.png", "Monday is the busiest day; almost all stores close on Sunday."),
-        ("05_promo_effect.png", "Promo days sell about 39% more, and the uplift differs by store type."),
-        ("04_month_seasonality.png", "December is about 14% above November in every year."),
-        ("07_store_type.png", "Type b stores sell the most but have the smallest basket per customer."),
-        ("08_competition_customers.png", "Competitor distance barely matters; customers drive sales but are unknown in advance."),
-    ]
-    for i in range(0, len(gallery), 2):
-        cols = st.columns(2)
-        for col, (f, cap) in zip(cols, gallery[i:i + 2]):
-            col.image(str(FIG / f), caption=cap, width="stretch")
