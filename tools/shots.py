@@ -1,6 +1,6 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
-OUT = "/home/claude/proj/figures/"
+OUT = "figures/"
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -9,8 +9,8 @@ async def main():
         await pg.wait_for_selector("text=Forecast sales", timeout=120000)
         await pg.wait_for_timeout(4000)
         await pg.screenshot(path=OUT + "app_1_forecast.png", full_page=False)
-        tabs = ["Batch forecast (CSV)", "Model comparison", "Update model with new data", "Data insights"]
-        names = ["app_2_batch", "app_3_comparison", "app_4_update", "app_5_insights"]
+        tabs = ["Batch forecast (CSV)", "Model comparison", "Update model with new data"]
+        names = ["app_2_batch", "app_3_comparison", "app_4_update"]
         for t, n in zip(tabs, names):
             await pg.get_by_role("tab", name=t, exact=False).click()
             await pg.wait_for_timeout(3500)
