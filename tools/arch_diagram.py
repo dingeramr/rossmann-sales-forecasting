@@ -28,13 +28,13 @@ arr(ax,(8.2,2.2),(8.2,1.45))
 # online app
 ax.add_patch(FancyBboxPatch((0.1,0.15),6.3,3.3,boxstyle="round,pad=0.02,rounding_size=0.1",fc="#fafafa",ec=E_,lw=1))
 ax.text(0.3,3.15,"ONLINE: Streamlit web app (app.py)",fontsize=10,fontweight="bold")
-tabs=["Forecast\n+ stock level","Batch forecast\n(CSV upload)","Model\ncomparison","Update model\nwith new data","Data\ninsights"]
-for i,t in enumerate(tabs): box(ax,0.3+i*1.2,1.85,1.1,0.95,t,P,7.4)
+tabs=["Forecast\n+ stock level","Batch forecast\n(CSV upload)","Model\ncomparison","Update model\nwith new data"]
+for i,t in enumerate(tabs): box(ax,0.3+i*1.5,1.85,1.35,0.95,t,P,7.8)
 box(ax,0.3,0.4,2.6,0.9,"Store manager / analyst\n(browser)",G,8.5)
 box(ax,3.4,0.4,2.7,0.9,"Forecast chart, stock level,\nSHAP explanation, CSV",G,8.2)
-arr(ax,(1.6,1.3),(1.6,1.85)); arr(ax,(4.8,1.85),(4.8,1.3))
+arr(ax,(1.6,1.3),(1.6,1.85)); arr(ax,(5.4,1.85),(5.4,1.3))
 arr(ax,(7.15,1.1),(6.4,1.1))
 arr(ax,(6.4,0.6),(7.15,0.6),ls="--")
 ax.text(6.78,1.18,"load",fontsize=7.3,ha="center",style="italic")
 ax.text(6.78,0.33,"new data\n→ +trees",fontsize=7.3,ha="center",style="italic",va="center")
-fig.savefig("/home/claude/proj/figures/30_system_architecture.png",bbox_inches="tight",pad_inches=0.05,facecolor="white")
+fig.savefig("figures/30_system_architecture.png",bbox_inches="tight",pad_inches=0.05,facecolor="white")
